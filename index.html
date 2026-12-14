@@ -435,33 +435,39 @@
       }
     
     
-      /* ---------- Pull to refresh: elastic spinner (mobile) ----------
-         The page itself never deforms; only the spinner capsule stretches
-         like a rubber band: longer and thinner the further you pull. */
+      /* ---------- Pull to refresh: elastic band + spinner (mobile) ----------
+         An elastic band anchored at the top stretches longer and thinner
+         as you pull; the spinner itself keeps its normal shape and rides
+         at the band's end. Past the threshold the band snaps. */
       html{overscroll-behavior-y:none;background:var(--surface)}
       body.ptr-active{background:var(--surface)}
       #ptr-page{will-change:transform;background:var(--surface)}
-      #ptr-wrap{
-        position:fixed;top:5px;left:50%;z-index:9998;width:30px;height:30px;
-        margin-left:-15px;pointer-events:none;opacity:0;
-        border-radius:999px;transform-origin:50% 0;
-        background:linear-gradient(180deg,var(--navy) 0%,#1d4a7a 62%,var(--gold,#c9971f) 130%);
-        box-shadow:0 4px 12px rgba(13,36,64,.22), inset 0 1px 0 rgba(255,255,255,.35);
-        will-change:transform,opacity;
+      #ptr-band{
+        position:fixed;top:0;left:50%;z-index:9997;width:9px;height:0;
+        margin-left:-4.5px;pointer-events:none;opacity:0;
+        border-radius:0 0 999px 999px;transform-origin:50% 0;
+        background:linear-gradient(180deg,var(--navy) 0%,#1d4a7a 55%,var(--gold,#c9971f) 125%);
+        box-shadow:0 2px 6px rgba(13,36,64,.25);
+        will-change:height,width,opacity;
       }
-      #ptr-wrap.ready{
-        background:linear-gradient(180deg,#1d4a7a 0%,var(--navy) 45%,var(--gold,#c9971f) 115%);
-        box-shadow:0 5px 14px rgba(201,151,31,.4), inset 0 1px 0 rgba(255,255,255,.4);
+      #ptr-band.snapped{transition:height .16s ease-in,opacity .16s ease-in;height:0!important;opacity:0!important}
+      #ptr-wrap{
+        position:fixed;top:0;left:50%;z-index:9998;width:32px;height:32px;
+        margin-left:-16px;pointer-events:none;opacity:0;
+        border-radius:50%;background:rgba(255,255,255,.92);
+        box-shadow:0 3px 10px rgba(13,36,64,.18);
+        will-change:transform,opacity;
       }
       #ptr-spinner{position:absolute;inset:0;will-change:transform}
       #ptr-spinner i{
         position:absolute;left:50%;top:50%;width:2.5px;height:7px;margin:-11px 0 0 -1.25px;
-        border-radius:2px;background:#fff;opacity:.15;
+        border-radius:2px;background:var(--navy);opacity:.15;
         transform-origin:50% 11px;
       }
+      #ptr-wrap.ready #ptr-spinner i{background:var(--gold,#c9971f)}
       #ptr-spinner.spinning{animation:ptr-rotate .8s steps(12) infinite}
       @keyframes ptr-rotate{to{transform:rotate(360deg)}}
-      @media (hover:hover) and (pointer:fine){#ptr-wrap{display:none}}
+      @media (hover:hover) and (pointer:fine){#ptr-wrap,#ptr-band{display:none}}
     </style>
   </head>
   <body>
@@ -1426,14 +1432,17 @@
   
     <script>try{document.getElementById('stat-count').textContent=DATA.products.length}catch(e){}</script>
     <script>
-      /* Pull to refresh: the spinner itself is the rubber band.
-         Pulling stretches the capsule longer and thinner (damped);
-         the page only follows slightly and never deforms.
-         Past threshold it snaps back to a round spinning chrysanthemum. */
+      /* Pull to refresh: an elastic band anchored at the top stretches
+         longer and thinner as you pull (damped); the spinner keeps its
+         normal shape at the band's end. At the threshold the band snaps
+         and release triggers refresh. Page never deforms. */
       (function(){
         if(!('ontouchstart' in window)) return;
         var wrap = document.getElementById('ptr-wrap');
         var spinner = document.getElementById('ptr-spinner');
+        var band = document.createElement('div');
+        band.id = 'ptr-band'; band.setAttribute('aria-hidden','true');
+        document.body.insertBefore(band, wrap);
         var blades = spinner.children;
         var page = document.createElement('div');
         page.id = 'ptr-page';
@@ -1443,27 +1452,36 @@
         });
         document.body.insertBefore(page, document.body.firstChild.nextSibling);
 
-        var THRESHOLD = 70;
+        var THRESHOLD = 80;
         var HOLD = 52;
-        var startY = null, offset = 0, pulling = false, refreshing = false, wasReady = false;
+        var startY = null, offset = 0, pulling = false, refreshing = false, snapped = false;
 
-        function rubber(dy){ return 95 * (1 - Math.exp(-dy / 170)); }
+        function rubber(dy){ return 115 * (1 - Math.exp(-dy / 185)); }
         function render(off){
           var p = Math.min(off / THRESHOLD, 1);
-          /* page: plain slight follow, no deformation */
+          /* page: plain slight follow to open a gap, never deforms */
           page.style.transform = off > 0 ? 'translateY(' + (off * 0.9) + 'px)' : '';
           document.body.classList.toggle('ptr-active', off > 0);
-          /* capsule: stretch long + squeeze thin, damped (harder the further) */
-          var t = 1 - Math.exp(-off / 55);          /* 0..1 elastic progress */
-          var stretch = 1 + 0.95 * t;               /* max ~1.8x tall, restrained */
-          var squeeze = 1 - 0.14 * t;               /* barely thins, min ~0.88x wide */
-          /* grow in with the gap so it never overlaps the header */
-          var grow = Math.min(off / 60, 1);
-          wrap.style.opacity = Math.min(off / 20, 1);
-          wrap.style.transform = 'scale(' + (squeeze * grow) + ',' + (stretch * grow) + ')';
-          wrap.classList.toggle('ready', p >= 1);
-          if(p >= 1 && !wasReady && navigator.vibrate) navigator.vibrate(12);
-          wasReady = p >= 1;
+          /* spinner rides at the band's end, normal shape, small pop-in */
+          var y = off * 0.45 - 4;
+          var grow = Math.min(off / 38, 1);
+          wrap.style.opacity = Math.min(off / 18, 1);
+          wrap.style.transform = 'translateY(' + y + 'px) scale(' + grow + ')';
+          /* band: stretches longer, thins out, damped */
+          if(!snapped){
+            var bw = 9 - 6 * p;                    /* 9px -> 3px */
+            band.style.width = bw + 'px';
+            band.style.marginLeft = (-bw / 2) + 'px';
+            band.style.height = Math.max(y + 10, 0) + 'px';    /* anchor to spinner top */
+            band.style.opacity = Math.min(off / 18, 1) * (off > 4 ? 1 : 0);
+          }
+          /* snap! band breaks at the threshold */
+          if(p >= 1 && !snapped){
+            snapped = true;
+            band.classList.add('snapped');
+            wrap.classList.add('ready');
+            if(navigator.vibrate) navigator.vibrate(14);
+          }
           spinner.style.transform = 'rotate(' + (p * 180) + 'deg)';
           for(var i = 0; i < blades.length; i++){
             blades[i].style.opacity = (i / blades.length) <= p ? (0.3 + 0.7 * (i / blades.length)) : 0.15;
@@ -1473,24 +1491,27 @@
           page.style.transform = 'translateY(' + HOLD + 'px)';
           wrap.style.opacity = 1;
           wrap.classList.remove('ready');
-          wrap.style.transform = 'translateY(9px) scale(1,1)';
+          wrap.style.transform = 'translateY(10px) scale(1)';
           spinner.style.transform = '';
         }
         function spring(to, done){
-          var tr = 'transform .7s cubic-bezier(.22,1.45,.36,1)';
+          var tr = 'transform .65s cubic-bezier(.22,1.5,.36,1)';
           page.style.transition = tr;
-          wrap.style.transition = tr + ', opacity .35s ease';
-          if(to === 'hold') renderHold(); else { render(0); wrap.style.opacity = 0; }
+          wrap.style.transition = tr + ', opacity .3s ease';
+          band.style.transition = 'height .5s cubic-bezier(.22,1.5,.36,1), opacity .3s ease';
+          if(to === 'hold') renderHold();
+          else { render(0); wrap.style.opacity = 0; band.style.height = '0px'; band.style.opacity = 0; }
           setTimeout(function(){
-            page.style.transition = ''; wrap.style.transition = '';
+            page.style.transition = ''; wrap.style.transition = ''; band.style.transition = '';
             if(to === 0){ page.style.transform = ''; wrap.style.transform = ''; }
             if(done) done();
-          }, 800);
+          }, 700);
         }
         document.addEventListener('touchstart', function(e){
           if(refreshing || e.touches.length !== 1) return;
           if(window.scrollY <= 0 && !document.querySelector('.drawer.open')){
-            startY = e.touches[0].clientY; pulling = false; offset = 0; wasReady = false;
+            startY = e.touches[0].clientY; pulling = false; offset = 0; snapped = false;
+            band.classList.remove('snapped'); wrap.classList.remove('ready');
           } else startY = null;
         }, {passive:true});
         document.addEventListener('touchmove', function(e){
@@ -1507,7 +1528,7 @@
         }, {passive:false});
         function end(){
           if(startY === null) return;
-          if(pulling && offset >= THRESHOLD && !refreshing){
+          if(pulling && snapped && !refreshing){
             refreshing = true;
             spinner.classList.add('spinning');
             for(var i = 0; i < blades.length; i++) blades[i].style.opacity = 0.25 + 0.75 * (i / blades.length);
