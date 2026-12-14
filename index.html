@@ -442,22 +442,22 @@
       body.ptr-active{background:var(--surface)}
       #ptr-page{will-change:transform;background:var(--surface)}
       #ptr-wrap{
-        position:fixed;top:8px;left:50%;z-index:9998;width:38px;height:38px;
-        margin-left:-19px;pointer-events:none;opacity:0;
+        position:fixed;top:5px;left:50%;z-index:9998;width:30px;height:30px;
+        margin-left:-15px;pointer-events:none;opacity:0;
         border-radius:999px;transform-origin:50% 0;
         background:linear-gradient(180deg,var(--navy) 0%,#1d4a7a 62%,var(--gold,#c9971f) 130%);
-        box-shadow:0 6px 18px rgba(13,36,64,.28), inset 0 1px 0 rgba(255,255,255,.35);
+        box-shadow:0 4px 12px rgba(13,36,64,.22), inset 0 1px 0 rgba(255,255,255,.35);
         will-change:transform,opacity;
       }
       #ptr-wrap.ready{
         background:linear-gradient(180deg,#1d4a7a 0%,var(--navy) 45%,var(--gold,#c9971f) 115%);
-        box-shadow:0 8px 22px rgba(201,151,31,.45), inset 0 1px 0 rgba(255,255,255,.4);
+        box-shadow:0 5px 14px rgba(201,151,31,.4), inset 0 1px 0 rgba(255,255,255,.4);
       }
       #ptr-spinner{position:absolute;inset:0;will-change:transform}
       #ptr-spinner i{
-        position:absolute;left:50%;top:50%;width:3px;height:9px;margin:-14px 0 0 -1.5px;
+        position:absolute;left:50%;top:50%;width:2.5px;height:7px;margin:-11px 0 0 -1.25px;
         border-radius:2px;background:#fff;opacity:.15;
-        transform-origin:50% 14px;
+        transform-origin:50% 11px;
       }
       #ptr-spinner.spinning{animation:ptr-rotate .8s steps(12) infinite}
       @keyframes ptr-rotate{to{transform:rotate(360deg)}}
@@ -1443,26 +1443,28 @@
         });
         document.body.insertBefore(page, document.body.firstChild.nextSibling);
 
-        var THRESHOLD = 85;
-        var HOLD = 64;
+        var THRESHOLD = 70;
+        var HOLD = 52;
         var startY = null, offset = 0, pulling = false, refreshing = false, wasReady = false;
 
-        function rubber(dy){ return 240 * (1 - Math.exp(-dy / 260)); }
+        function rubber(dy){ return 95 * (1 - Math.exp(-dy / 170)); }
         function render(off){
           var p = Math.min(off / THRESHOLD, 1);
           /* page: plain slight follow, no deformation */
-          page.style.transform = off > 0 ? 'translateY(' + (off * 0.5) + 'px)' : '';
+          page.style.transform = off > 0 ? 'translateY(' + (off * 0.9) + 'px)' : '';
           document.body.classList.toggle('ptr-active', off > 0);
           /* capsule: stretch long + squeeze thin, damped (harder the further) */
-          var t = 1 - Math.exp(-off / 62);          /* 0..1 elastic progress */
-          var stretch = 1 + 2.55 * t;               /* up to ~3.4x tall */
-          var squeeze = 1 - 0.46 * t;               /* down to ~0.56x wide */
-          wrap.style.opacity = Math.min(off / 26, 1);
-          wrap.style.transform = 'scale(' + squeeze + ',' + stretch + ')';
+          var t = 1 - Math.exp(-off / 55);          /* 0..1 elastic progress */
+          var stretch = 1 + 0.95 * t;               /* max ~1.8x tall, restrained */
+          var squeeze = 1 - 0.14 * t;               /* barely thins, min ~0.88x wide */
+          /* grow in with the gap so it never overlaps the header */
+          var grow = Math.min(off / 60, 1);
+          wrap.style.opacity = Math.min(off / 20, 1);
+          wrap.style.transform = 'scale(' + (squeeze * grow) + ',' + (stretch * grow) + ')';
           wrap.classList.toggle('ready', p >= 1);
           if(p >= 1 && !wasReady && navigator.vibrate) navigator.vibrate(12);
           wasReady = p >= 1;
-          spinner.style.transform = 'rotate(' + (p * 210) + 'deg)';
+          spinner.style.transform = 'rotate(' + (p * 180) + 'deg)';
           for(var i = 0; i < blades.length; i++){
             blades[i].style.opacity = (i / blades.length) <= p ? (0.3 + 0.7 * (i / blades.length)) : 0.15;
           }
@@ -1471,11 +1473,11 @@
           page.style.transform = 'translateY(' + HOLD + 'px)';
           wrap.style.opacity = 1;
           wrap.classList.remove('ready');
-          wrap.style.transform = 'translateY(14px) scale(1,1)';
+          wrap.style.transform = 'translateY(9px) scale(1,1)';
           spinner.style.transform = '';
         }
         function spring(to, done){
-          var tr = 'transform .78s cubic-bezier(.22,1.85,.36,1)';
+          var tr = 'transform .7s cubic-bezier(.22,1.45,.36,1)';
           page.style.transition = tr;
           wrap.style.transition = tr + ', opacity .35s ease';
           if(to === 'hold') renderHold(); else { render(0); wrap.style.opacity = 0; }
