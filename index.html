@@ -438,7 +438,7 @@
       /* ---------- Pull to refresh (iOS style, mobile) ---------- */
       html{overscroll-behavior-y:none;background:var(--surface)}
       body.ptr-active{background:var(--surface)}
-      #ptr-page{will-change:transform;background:var(--surface);box-shadow:0 -1px 0 var(--line)}
+      #ptr-page{will-change:transform;background:var(--surface);transform-origin:50% 0}
       #ptr-spinner{
         position:fixed;top:10px;left:50%;z-index:9998;width:28px;height:28px;
         margin-left:-14px;pointer-events:none;opacity:0;will-change:transform,opacity;
@@ -1430,31 +1430,39 @@
         });
         document.body.insertBefore(page, document.body.firstChild.nextSibling);
 
-        var THRESHOLD = 80;          /* offset (px) that triggers refresh */
-        var HOLD = 66;               /* offset held while refreshing */
+        var THRESHOLD = 85;          /* rubber offset that triggers refresh */
+        var HOLD = 62;               /* offset held while refreshing */
         var startY = null, offset = 0, pulling = false, refreshing = false;
 
-        function rubber(dy){ return 300 * (1 - Math.exp(-dy / 340)); }
+        function rubber(dy){ return 230 * (1 - Math.exp(-dy / 250)); }
         function render(off){
-          page.style.transform = off > 0 ? 'translateY(' + off + 'px)' : '';
+          /* iOS rubber-band: content itself stretches vertically (scaleY,
+             origin top) with a slight horizontal squeeze, plus a small gap
+             at the very top where the spinner lives. Not a plain translate. */
+          var gap = off * 0.42;
+          var stretch = 1 + off / Math.max(window.innerHeight, 600) * 1.35;
+          var squeeze = 1 - (stretch - 1) * 0.16;
+          page.style.transform = off > 0
+            ? 'translateY(' + gap + 'px) scale(' + squeeze + ',' + stretch + ')'
+            : '';
           document.body.classList.toggle('ptr-active', off > 0);
           var p = Math.min(off / THRESHOLD, 1);
           spinner.style.opacity = p;
-          spinner.style.transform = 'translateY(' + (off * 0.48 - 16) + 'px) scale(' + (0.6 + 0.4 * p) + ') rotate(' + (p * 180) + 'deg)';
+          spinner.style.transform = 'translateY(' + (gap * 0.5 - 14) + 'px) scale(' + (0.55 + 0.45 * p) + ') rotate(' + (p * 200) + 'deg)';
           for(var i = 0; i < blades.length; i++){
             blades[i].style.opacity = (i / blades.length) <= p ? (0.25 + 0.75 * (i / blades.length)) : 0.12;
           }
         }
         function springBack(to, done){
-          page.style.transition = 'transform .72s cubic-bezier(.18,1.65,.32,1)';
-          spinner.style.transition = 'transform .72s cubic-bezier(.18,1.65,.32,1), opacity .35s ease';
+          page.style.transition = 'transform .85s cubic-bezier(.22,1.9,.36,1)';
+          spinner.style.transition = 'transform .85s cubic-bezier(.22,1.9,.36,1), opacity .35s ease';
           render(to);
           if(to === 0) spinner.style.opacity = 0;
           setTimeout(function(){
             page.style.transition = ''; spinner.style.transition = '';
             if(to === 0) page.style.transform = '';
             if(done) done();
-          }, 730);
+          }, 860);
         }
         document.addEventListener('touchstart', function(e){
           if(refreshing || e.touches.length !== 1) return;
