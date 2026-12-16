@@ -483,6 +483,24 @@
       #ptr-spinner.spinning{animation:ptr-rotate .8s steps(12) infinite}
       @keyframes ptr-rotate{to{transform:rotate(360deg)}}
       @media (hover:hover) and (pointer:fine){#ptr-wrap,#ptr-band{display:none}}
+
+      /* ---------- RTL (Arabic) ---------- */
+      html[dir="rtl"] body{text-align:right}
+      html[dir="rtl"] nav.main{margin-left:0;margin-right:auto}
+      html[dir="rtl"] .hstat + .hstat{border-left:none;padding-left:0;border-right:1px solid var(--line);padding-right:20px}
+      html[dir="rtl"] .trust-item + .trust-item{border-left:none;border-right:1px solid var(--line)}
+      html[dir="rtl"] .cat-card,html[dir="rtl"] .brand-tile{text-align:right}
+      html[dir="rtl"] .toolbar .search input{padding:11px 42px 11px 12px}
+      html[dir="rtl"] .toolbar .search svg{left:auto;right:13px}
+      html[dir="rtl"] .badge-stock{left:auto;right:10px}
+      html[dir="rtl"] .badge-brand{right:auto;left:10px}
+      html[dir="rtl"] .brand-logo{align-self:flex-end}
+      html[dir="rtl"] .drawer{right:auto;left:0;transform:translateX(-105%)}
+      html[dir="rtl"] .drawer.open{transform:none}
+      html[dir="rtl"] .wa-float{right:auto;left:18px}
+      html[dir="rtl"] .mono,html[dir="rtl"] .card-ref,html[dir="rtl"] .di-ref{direction:ltr;unicode-bidi:embed}
+      @media (max-width:760px){html[dir="rtl"] .hstat + .hstat{border-right:none;padding-right:0}}
+      @media (max-width:640px){html[dir="rtl"] .trust-item + .trust-item{border-right:none}}
     </style>
   </head>
   <body>
@@ -523,6 +541,7 @@
           <div class="lang-switch" role="group" aria-label="Langue / 语言">
             <button type="button" data-setlang="fr" class="active" aria-label="Version française">FR</button>
             <button type="button" data-setlang="zh" aria-label="中文版">中文</button>
+          <button type="button" data-setlang="ar" aria-label="النسخة العربية">العربية</button>
           </div>
           <button class="btn devis-btn" id="devisOpen" type="button" aria-label="Ouvrir ma demande de devis">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -1023,6 +1042,8 @@
             dec_label: "减少数量", inc_label: "增加数量",
             doc_title: "LIANMO 汽配 — 产品目录，卡萨布兰卡现货"
           }
+        ,
+          ar: {"add_btn": "أضف إلى طلب السعر", "added_btn": "✓ في طلب السعر", "all_brands": "جميع العلامات", "all_families": "جميع العائلات", "all_models": "جميع الموديلات", "brands_h2": "المركبات النفعية الصينية التي تسير في المغرب", "brands_p": "تخصصنا: الشاحنات الصغيرة والمركبات النفعية المصغرة. انقر على علامة لتصفية الكتالوج.", "brands_tag": "العلامات المغطاة", "cat_h2": "القطع المتوفرة", "cat_p": "السعر عند الطلب — تعتمد الأسعار على الكميات، خاصة للورشات والموزعين. رد سريع عبر WhatsApp.", "cat_tag": "الكتالوج", "cats_h2": "ثماني عائلات، كل ما يخص المركبات النفعية", "cats_p": "من المحرك العاري إلى الإضاءة، أساسيات صيانة وإصلاح شاحنتك الصغيرة.", "cats_tag": "الفئات", "contact_cat": "عرض الكتالوج", "contact_h2": "قطعة للتعرف عليها، أو سعر تطلبه؟", "contact_p": "أرسل المرجع أو صورة أو رقم VIN: نتحقق ونرد عليك عبر WhatsApp.", "contact_wa": "اكتب عبر WhatsApp", "dec_label": "إنقاص الكمية", "devis_btn": "طلب سعر", "doc_title": "LIANMO Auto Parts — كتالوج القطع، مخزون في الدار البيضاء", "drawer_empty": "طلبك فارغ.<br />أضف قطعاً من الكتالوج، ثم أرسل القائمة عبر WhatsApp لتلقي سعرك.", "drawer_send": "أرسل طلبي عبر WhatsApp", "drawer_title": "طلب السعر الخاص بي", "empty_btn": "اسأل عبر WhatsApp", "empty_d": "جرّب كلمة أخرى، أو أرسل لنا مرجع قطعتك القديمة عبر WhatsApp: إذا كانت موجودة لموديلك، سنخبرك بصراحة.", "empty_t": "لا توجد قطعة تطابق هذا البحث", "faq1_a": "نعمل أساساً بالجملة، للورشات والموزعين: يعتمد السعر على الكميات. اطلب السعر عبر WhatsApp مع مرجع القطعة — الرد سريع، والسعر ثابت بعد تأكيد العرض.", "faq1_q": "لماذا لا تظهر الأسعار؟", "faq2_a": "أرسل لنا مرجع القطعة القديمة أو صورة أو رقم VIN لسيارتك عبر WhatsApp. نتحقق من التوافق قبل إرسال السعر — هذه أفضل طريقة لتجنب أخطاء الموديل الشائعة في المركبات النفعية الصينية.", "faq2_q": "كيف أتأكد أن القطعة تناسب سيارتي؟", "faq3_a": "نعم. جميع مراجع الكتالوج موجودة فعلياً في مستودعنا بسيدي البرنوصي، الدار البيضاء. خلافاً للبائعين الذين يطلبون من الخارج بعد طلبك، نحن نشحن أو نسلّم القطعة دون انتظار الاستيراد.", "faq3_q": "هل القطع متوفرة فعلاً؟", "faq4_a": "نعم، نوصل إلى جميع أنحاء المغرب. يمكنك أيضاً استلام طلبك من مستودع سيدي البرنوصي بالدار البيضاء. تُحدَّد الطرق والآجال مع السعر.", "faq4_q": "هل توصلون خارج الدار البيضاء؟", "faq5_a": "بعد تأكيد السعر: بالتحويل البنكي، أو الدفع عند التسليم حسب الطلب. لا يُطلب أي دفع قبل تأكيد التوافق والتوفر.", "faq5_q": "كيف يتم الدفع؟", "faq6_a": "لكليهما. نشاطنا الأساسي هو البيع بالجملة للورشات وورشات الهياكل والموزعين، والأفراد مرحب بهم أيضاً — نفس القطع، نفس التحقق، نفس السعر عبر WhatsApp.", "faq6_q": "هل تبيعون للأفراد أم للمهنيين فقط؟", "faq_h2": "ما يُسأل عنه غالباً", "faq_tag": "الأسئلة الشائعة", "finder_btn": "عرض القطع", "finder_h2": "ابدأ بسيارتك", "finder_hint": "شك في الموديل الدقيق؟ أرسل لنا صورة القطعة أو رقم VIN عبر WhatsApp، ونتكفل بالتعرف عليها.", "finder_p": "اختر العلامة والموديل: سيتم تصفية الكتالوج حسب القطع المناسبة.", "finder_tag": "ابحث عن قطعتك", "foot_all": "جميع القطع", "foot_cat_t": "الكتالوج", "foot_desc": "موزع بالجملة لقطع غيار المركبات النفعية الصينية، مقره الدار البيضاء. علامة SFGOLD، مخزون حقيقي، السعر عبر WhatsApp.", "foot_faq": "الأسئلة الشائعة", "foot_help_t": "مساعدة", "foot_how": "كيف تطلب", "foot_note": "السعر عند الطلب · التوافق موثّق قبل الطلب", "foot_ship": "التوصيل حسب المدينة", "hero_cta1": "تصفح الكتالوج", "hero_cta2": "تحدث مع مستشار", "hero_h1a": "القطعة التي تحتاجها،", "hero_h1b": "موجودة هنا في الدار البيضاء.", "hero_lead": "قطع SFGOLD للشاحنات الصغيرة والمركبات النفعية الصينية — DFSK وDaewoo Damas وChang'an Star وHafei… مخزوننا حقيقي، في مستودعنا بسيدي البرنوصي: لا انتظار للاستيراد بالنسبة لمراجع الكتالوج.", "hero_note": "نتحقق من التوافق قبل إرسال السعر: أرسل مرجع القطعة القديمة أو صورة أو رقم VIN.", "hours": "الاثنين – الجمعة: 9:00 – 18:00<br />السبت: 9:00 – 13:00", "in_stock": "متوفر", "inc_label": "زيادة الكمية", "lbl_brand": "العلامة", "lbl_cat": "عائلة القطع", "lbl_city": "المدينة", "lbl_model": "الموديل", "lbl_msg": "رسالة (اختيارية)", "lbl_name": "اسمك", "lbl_vin": "رقم VIN للسيارة (اختياري، موصى به)", "nav_brands": "العلامات", "nav_catalogue": "الكتالوج", "nav_categories": "الفئات", "nav_contact": "اتصل بنا", "nav_faq": "الأسئلة الشائعة", "nav_home": "الرئيسية", "nav_vehicle": "اختر سيارتك", "oe_label": "رقم OE : ", "ph_city": "مثال: الدار البيضاء", "ph_msg": "تفاصيل: سنة السيارة، الكمية، الاستعجال…", "ph_name": "الاسم أو الورشة", "ph_vin": "للتحقق من التوافق", "price": "السعر عند الطلب", "proc_cta": "ابدأ عبر WhatsApp", "proc_h2": "بسيط، موثّق، دون مفاجآت", "proc_link": "افهم التحقق برقم VIN ←", "proc_p": "أربع خطوات بين حاجتك والسعر — يتم تأكيد التوافق قبل أي التزام.", "proc_tag": "من البحث إلى السعر", "ref_label": "المرجع : ", "remove": "إزالة", "reset_filters": "إعادة تعيين الفلاتر", "search_ph": "ابحث: اسم القطعة، المرجع، رقم OE، الموديل…", "see_parts": "عرض القطع ←", "ship_h2": "من الدار البيضاء، إلى جميع أنحاء المغرب", "ship_p": "جهّز طلبك للتوصيل إلى مدينتك: تُحدَّد الطرق والآجال مع السعر. المس مدينتك لبدء المحادثة.", "ship_tag": "التوصيل حسب المدينة", "show_all": "عرض الكتالوج كاملاً", "show_less": "تقليص القائمة", "stat1": "مرجع متوفر", "stat2": "عائلة قطع", "stat3": "علامة مغطاة", "stat4": "مخزون في الدار البيضاء", "step1_d": "العلامة والموديل والسنة والمحرك: ابدأ من أداة الاختيار أعلاه أو أخبرنا مباشرة.", "step1_t": "سيارتك", "step2_d": "تصفح الكتالوج وأضف القطع إلى طلب السعر، أو أرسل صورة القطعة المطلوبة.", "step2_t": "اختيارك", "step3_d": "المرجع الأصلي أو الصورة أو VIN: نؤكد أن القطعة تناسب سيارتك فعلاً.", "step3_t": "التحقق", "step4_d": "تتوصل بالسعر وطرق التوصيل عبر WhatsApp. الاستلام من مستودع سيدي البرنوصي أو التوصيل إلى جميع أنحاء المغرب.", "step4_t": "سعرك", "stock_suffix": " · مخزون الدار البيضاء", "tel_wa_label": "الهاتف / WhatsApp :", "topbar_text": "سيدي البرنوصي، الدار البيضاء · الاستلام من المستودع أو التوصيل إلى جميع أنحاء المغرب", "trust1_d": "قطع الكتالوج موجودة في مستودعنا بسيدي البرنوصي.", "trust1_t": "مخزون حقيقي، ليس عند الطلب", "trust2_d": "نؤكد التوافق قبل أن نرسل لك السعر.", "trust2_t": "التحقق بالمرجع أو VIN", "trust3_d": "الاستلام من مستودع سيدي البرنوصي أو التوصيل إلى أي مكان في المغرب.", "trust3_t": "التوصيل إلى جميع أنحاء المغرب", "unit_piece": "يباع بالقطعة", "unit_set": "يباع بالطقم (SET)", "vehicles_label": "السيارات :", "wa_btn": "سعر WhatsApp"}
         };
         function t(k){ return (I18N[LANG] && I18N[LANG][k]) || I18N.fr[k] || k; }
         var CATS_ZH = ["发动机系统", "传动系统", "灯光系统", "车身及外观", "制动系统", "悬挂与转向", "冷却系统", "电器与点火"];
@@ -1098,8 +1119,11 @@
           "Pompe à carburant": "燃油泵",
           "Commutateur combiné": "组合开关"
         };
-        function catName(i){ return LANG === "zh" ? CATS_ZH[i] : CATS[i].name; }
-        function prodName(p){ return LANG === "zh" ? (p.name_zh || PROD_ZH[p.name] || p.name) : p.name; }
+        var CATS_AR = ["نظام المحرك", "ناقل الحركة", "نظام الإضاءة", "الهيكل والخارج", "نظام الفرامل", "التعليق والتوجيه", "نظام التبريد", "الكهرباء والإشعال"];
+        var BLURB_AR = ["محركات عارية، حدافات، قشور محامل…", "علب سرعة، أعمدة، تفاضليات…", "مصابيح أمامية وخلفية وضباب…", "صدامات، مرايا، أقفال، أغطية محرك…", "أسطوانات فرامل، حلقات ABS…", "ممتصات صدمات، أذرع، وصلات، توجيه…", "مشعات، خراطيم، أغطية…", "بادئات تشغيل، ملفات إشعال، مضخات، حواسيب محرك…"];
+        var NAME_AR = {"LBENG-1093-A3": "محرك بدون ملحقات", "LBENG-1120": "محرك بدون ملحقات", "LB001-ENG-1005-A1": "محرك بدون ملحقات", "LB001-ENG-1049-1": "محرك بدون ملحقات", "LB001-ENG-1009-A1": "محرك بدون ملحقات", "LB001-ENG-1012-2": "محرك بدون ملحقات", "LB001-ENG-1011-A1": "محرك بدون ملحقات", "LB001-ENG-1020-A2": "محرك بدون ملحقات", "LB008-DFM1-2006": "مجموعة دولاب الموازنة", "LBDY1-1073-0.50": "محامل العمود المرفقي الرئيسية", "LBDY1-1074-0.50": "محامل ذراع التوصيل", "LB004-DFM1-1005": "جوان رأس المحرك", "LB071-QQ-0005-M": "جوان رأس المحرك", "LB007-DFM1-1116": "جوان رأس المحرك", "LB011-DFM1-2092-2": "خرطوم المبرد", "LBDY1-1061": "وصلة أنبوب الماء", "LBDFM1-2231-26MM": "المبرد", "LBDFM2-4024": "المبرد", "LB011-DFM1-2082-H1": "المبرد", "LB011-DFM1-2091-D": "غطاء المبرد", "LB012-DFM1-2107-A": "نصف المحور", "LBDFM1-2197": "جلبة تثبيت نصف المحور", "LB003-ENG-1061-A": "مجموعة علبة التروس", "LB010-DFM1-2040-A": "مجموعة الترس التفاضلي", "LBDFM1-1206": "مجموعة تبديل السرعات", "LBDFM2-2003": "الحلقة المسننة لنظام ABS", "LB013-DFM1-2135-BL": "أسطوانة الفرامل الخلفية اليسرى", "LB013-DFM1-2135-BR": "أسطوانة الفرامل الخلفية اليمنى", "LB013-DFM1-2155-A": "علبة التوجيه", "LB041-WL3-2002": "غطاء الغبار لعلبة التوجيه", "LB012-DFM1-2112-A": "العمود السفلي لعلبة التوجيه", "LB013-DFM1-2154-A": "مجموعة علبة التوجيه", "LBHF1-2035": "جلبة النوابض الورقية الخلفية", "LB011-DFM1-2072": "جلبة النوابض الورقية الخلفية", "LB010-DFM1-2054-AL": "مجموعة ممتص الصدمات الأمامي الأيسر", "LB010-DFM1-2054-AR": "مجموعة ممتص الصدمات الأمامي الأيمن", "LBHF1-2034": "محمل العجلة الأمامية", "LB012-DFM1-2114-HE-SET": "المفصل الكروي الخارجي الأيسر", "LB064-AT1-2025-H-SET": "ذراع التعليق السفلي", "LB010-DFM1-2058-HE-SET": "ذراع التعليق السفلي الأيسر", "LB005-DFM1-1056": "بكرة شد السير", "LB087-A3-0026": "ملف الإشعال", "LBDFM1-3087": "وحدة التحكم الإلكترونية", "LBCH3-3022": "مضخة الوقود الكهربائية", "LB007-DFM1-1107-HB": "أسلاك شمعات الاحتراق", "LBDX-FGX-3210-B": "أسلاك شمعات الاحتراق", "LB004-DFM1-1017": "مفتاح ضغط الزيت", "LBDY1-4030": "غطاء فلتر الهواء", "LBDY1-2059": "قفل الإشعال", "LBDY1-1059": "بادئ التشغيل", "LB004-DFM1-1013": "حاقن الوقود", "LB007-DFM1-1108": "مجموعة مضخة الوقود", "LB014-DFM1-3009": "المفتاح المركب", "LB014-DFM1-3021": "المصباح الخلفي", "LB061-LM3-4010-L": "المصباح الخلفي الأيسر", "LB061-LM3-4010-R": "المصباح الخلفي الأيمن", "LB018-DFM2-3001-L": "مصباح الضباب الأمامي الأيسر", "LB018-DFM2-3001-R": "مصباح الضباب الأمامي الأيمن", "LB053-DY1-3003-L-BS": "مصباح المصد الأمامي الأيسر", "LB053-DY1-3003-R-BS": "مصباح المصد الأمامي الأيمن", "LB017-DFM2-3001-L": "المصباح الأمامي الأيسر", "LB017-DFM2-3001-R": "المصباح الأمامي الأيمن", "LB053-DY1-3001-L": "المصباح الأمامي الأيسر", "LB053-DY1-3001-R": "المصباح الأمامي الأيمن", "LB020-CA1-3003-L": "المصباح الأمامي الأيسر", "LB020-CA1-3003-R": "المصباح الأمامي الأيمن", "LBDFM1-4155-DL": "المصباح الأمامي الأيسر", "LBDFM1-4155-DR": "المصباح الأمامي الأيمن", "LB027-HF1-3004-L": "المصباح الأمامي الأيسر", "LB027-HF1-3004-R": "المصباح الأمامي الأيمن", "LB061-LM3-4001": "قفل الباب الخلفي", "LB016-DFM1-4027-1L": "المرآة الجانبية اليسرى", "LB016-DFM1-4027-1R": "المرآة الجانبية اليمنى", "LB018-DFM2-4003": "غطاء المحرك", "LB015-DFM1-4017-SET": "شبكة المصد الأمامي", "LB015-DFM1-4002": "مشبك لوح الصندوق الجانبي", "LB016-DFM1-4037-SET": "المقبض الداخلي للباب الأمامي الأيمن", "LBLM3-3001-L": "رافع زجاج الباب الأمامي الأيسر", "LBLM3-3001-R": "رافع زجاج الباب الأمامي الأيمن", "LBLM3-4013-L": "قفل الباب الأمامي الأيسر", "LBLM3-4013-R": "قفل الباب الأمامي الأيمن", "LB018-DFM2-4002-1": "المصد الأمامي"};
+        function catName(i){ return LANG === "zh" ? CATS_ZH[i] : (LANG === "ar" ? CATS_AR[i] : CATS[i].name); }
+        function prodName(p){ return LANG === "zh" ? (p.name_zh || PROD_ZH[p.name] || p.name) : (LANG === "ar" ? (NAME_AR[p.code] || p.name) : p.name); }
         var CAT_ICONS = [
           '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
           '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.2 7.8 15.8 16.2"/><path d="M6 8.6v6.8M18 8.6v6.8"/></svg>',
@@ -1209,7 +1233,7 @@
             if(!hasModel && !genericForBrand) return false;
           }
           if(state.q){
-            var hay = (p.name+" "+(p.name_zh||"")+" "+(PROD_ZH[p.name]||"")+" "+p.code+" "+(p.oe||"")+" "+p.fit+" "+CATS[p.cat].name+" "+CATS_ZH[p.cat]).toLowerCase();
+            var hay = (p.name+" "+(p.name_zh||"")+" "+(PROD_ZH[p.name]||"")+" "+p.code+" "+(p.oe||"")+" "+p.fit+" "+CATS[p.cat].name+" "+CATS_ZH[p.cat]+" "+CATS_AR[p.cat]+" "+(NAME_AR[p.code]||"")).toLowerCase();
             var terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
             for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i]) === -1) return false; }
           }
@@ -1220,11 +1244,13 @@
           var inDevis = devis.has(p.code);
           var brandBadge = p.brands.length ? '<span class="badge-brand">'+(BRAND_LOGOS[p.brands[0]] ? '<img src="'+BRAND_LOGOS[p.brands[0]]+'" alt="'+esc(p.brands[0])+'" />' : esc(p.brands[0]))+'</span>' : "";
           var oe = p.oe ? '<div class="card-oe">'+esc(t("oe_label"))+' <span class="mono">'+esc(p.oe)+'</span></div>' : "";
-          var nameFr = (LANG === "zh" && prodName(p) !== p.name)
+          var nameFr = (LANG !== "fr" && prodName(p) !== p.name)
             ? '<div class="card-name-fr">'+esc(p.name)+'</div>' : "";
           var msg = LANG === "zh"
             ? "你好 LIANMO，我想咨询这个配件：\n• "+p.code+" — "+prodName(p)+"\n请问有货吗？谢谢。"
-            : "Bonjour LIANMO, je suis intéressé par cette pièce :\n• "+p.code+" — "+p.name+"\nEst-elle disponible ? Merci.";
+            : (LANG === "ar"
+              ? "مرحباً LIANMO، أنا مهتم بهذه القطعة:\n• "+p.code+" — "+prodName(p)+"\nهل هي متوفرة؟ شكراً."
+              : "Bonjour LIANMO, je suis intéressé par cette pièce :\n• "+p.code+" — "+p.name+"\nEst-elle disponible ? Merci.");
           return '<article class="card">'
             + '<div class="card-img"><span class="badge-stock">'+esc(t("in_stock"))+'</span>'+brandBadge
             + '<img data-zoom="'+esc(p.code)+'" src="'+esc(p.img)+'" alt="'+esc(prodName(p))+' — '+esc(p.code)+'" loading="lazy" /></div>'
@@ -1251,7 +1277,9 @@
           byId("emptyState").hidden = list.length > 0;
           byId("resultCount").innerHTML = LANG === "zh"
             ? "显示 <span>"+shown.length+"</span> / "+list.length+" 款配件"
-            : "<span>"+shown.length+"</span> référence"+(shown.length>1?"s":"")+" affichée"+(shown.length>1?"s":"")+" sur "+list.length;
+            : (LANG === "ar"
+              ? "عرض <span>"+shown.length+"</span> / "+list.length+" مرجع"
+              : "<span>"+shown.length+"</span> référence"+(shown.length>1?"s":"")+" affichée"+(shown.length>1?"s":"")+" sur "+list.length);
           byId("resetFilters").hidden = !filtered;
           var wrap = byId("showMoreWrap"), btn = byId("showMoreBtn");
           wrap.hidden = list.length <= PAGE_SIZE;
@@ -1347,18 +1375,18 @@
         byId("devisForm").addEventListener("submit", function(e){
           e.preventDefault();
           if(devis.size === 0){ openDrawer(); return; }
-          var zh = LANG === "zh";
-          var lines = [zh ? "你好 LIANMO，我想询价以下配件：" : "Bonjour LIANMO, je souhaite un devis pour les pièces suivantes :"];
+          var zh = LANG === "zh"; var arL = LANG === "ar";
+          var lines = [zh ? "你好 LIANMO，我想询价以下配件：" : (arL ? "مرحباً LIANMO، أود طلب سعر للقطع التالية :" : "Bonjour LIANMO, je souhaite un devis pour les pièces suivantes :")];
           devis.forEach(function(qty, code){
             var p = PRODUCTS.find(function(x){ return x.code === code; });
             lines.push("• "+code+" — "+(p ? prodName(p) : "")+" × "+qty);
           });
           var name = byId("dName").value.trim(), city = byId("dCity").value.trim(),
               vin = byId("dVin").value.trim(), msg = byId("dMsg").value.trim();
-          if(name) lines.push((zh ? "姓名：" : "Nom : ")+name);
-          if(city) lines.push((zh ? "城市：" : "Ville : ")+city);
+          if(name) lines.push((zh ? "姓名：" : (arL ? "الاسم : " : "Nom : "))+name);
+          if(city) lines.push((zh ? "城市：" : (arL ? "المدينة : " : "Ville : "))+city);
           if(vin) lines.push("VIN : "+vin);
-          if(msg) lines.push((zh ? "备注：" : "Précisions : ")+msg);
+          if(msg) lines.push((zh ? "备注：" : (arL ? "تفاصيل : " : "Précisions : "))+msg);
           window.open(waLink(lines.join("\n")), "_blank", "noopener");
         });
 
@@ -1396,8 +1424,8 @@
         /* ----- categories ----- */
         function renderCats(){
           byId("catGrid").innerHTML = CATS.map(function(c, i){
-            var blurb = LANG === "zh" ? BLURB_ZH[i] : CAT_BLURB[i];
-            var countTxt = LANG === "zh" ? c.count+" 款 · " : c.count+" références · ";
+            var blurb = LANG === "zh" ? BLURB_ZH[i] : (LANG === "ar" ? BLURB_AR[i] : CAT_BLURB[i]);
+            var countTxt = LANG === "zh" ? c.count+" 款 · " : (LANG === "ar" ? c.count+" مرجع · " : c.count+" références · ");
             return '<button class="cat-card" type="button" data-cat="'+i+'">'
               + '<span class="ic">'+CAT_ICONS[i]+'</span>'
               + '<b>'+esc(catName(i))+'</b>'
@@ -1417,10 +1445,10 @@
         /* ----- brands ----- */
         function renderBrands(){
           byId("brandGrid").innerHTML = MAIN_BRANDS.map(function(b){
-            var note = (LANG === "zh" && b.name === "Changhe") ? "1018 · 紧凑型面包车" : b.note;
+            var note = (LANG === "zh" && b.name === "Changhe") ? "1018 · 紧凑型面包车" : ((LANG === "ar" && b.name === "Changhe") ? "1018 · شاحنات صغيرة مدمجة" : b.note);
             var stockTxt = LANG === "zh"
               ? (brandCounts[b.name]||0)+" 款现货"
-              : (brandCounts[b.name]||0)+" références en stock";
+              : (LANG === "ar" ? (brandCounts[b.name]||0)+" مرجع متوفر" : (brandCounts[b.name]||0)+" références en stock");
             var logo = BRAND_LOGOS[b.name] ? '<img class="brand-logo" src="'+BRAND_LOGOS[b.name]+'" alt="'+esc(b.name)+'" />' : '<span class="brand-logo-spacer"></span>';
             return '<button class="brand-tile" type="button" data-brand="'+esc(b.name)+'">'
               + logo
@@ -1461,7 +1489,8 @@
         }
         function applyLang(l){
           LANG = l;
-          document.documentElement.lang = (l === "zh" ? "zh-CN" : "fr");
+          document.documentElement.lang = (l === "zh" ? "zh-CN" : (l === "ar" ? "ar" : "fr"));
+          document.documentElement.dir = (l === "ar" ? "rtl" : "ltr");
           document.title = t("doc_title");
           document.querySelectorAll("[data-setlang]").forEach(function(b){
             b.classList.toggle("active", b.getAttribute("data-setlang") === l);
