@@ -177,7 +177,11 @@
       .hstat span{font-size:.85rem;color:var(--ink-soft)}
       @media (max-width:900px){
         .hero .wrap{grid-template-columns:1fr;padding-top:40px}
-        .hero-fig{margin-top:6px}
+        .hero .wrap{display:flex;flex-direction:column}
+        .hero-copy{display:contents}
+        .hero-copy h1{order:1}.hero-copy .lead{order:2}.hero-copy .hero-cta{order:3}.hero-copy .hero-note{order:4}
+        .hero-fig{order:5;margin-top:22px;aspect-ratio:16/10}
+        .hero-copy .hero-brand{order:6}
         .hstats-grid{grid-template-columns:repeat(2,1fr)}
         .hstat{border-bottom:1px solid var(--line)}
         .hstat + .hstat{border-left:none;padding-left:0}
@@ -615,7 +619,7 @@
       <section class="hero" id="accueil">
         <div class="hero-wm" aria-hidden="true"></div>
         <div class="wrap">
-          <div>
+          <div class="hero-copy">
             <h1><span data-i18n="hero_h1a">La pièce qu'il vous faut,</span> <span class="gold" data-i18n="hero_h1b">déjà à Casablanca.</span></h1>
             <p class="lead" data-i18n="hero_lead">Pièces SFGOLD pour fourgonnettes et utilitaires chinois. Notre stock est réel, dans notre entrepôt de Sidi Bernoussi : pas d'attente d'importation pour les références du catalogue.</p>
             <div class="hero-cta">
